@@ -1,0 +1,38 @@
+{
+    "nodes": [
+        {
+            "id": "lb-tinyurl",
+            "address": "lb-tinyurl:8081"
+        }
+    ],
+    "resources": [
+        {
+            "id": "tinyurl-1",
+            "address": "http://tinyurl-1:8080",
+            "healthy": true
+        },
+        {
+            "id": "tinyurl-2",
+            "address": "http://tinyurl-2:8080",
+            "healthy": true
+        }
+    ],
+    "redirect_rules": [
+        {
+            "id": "tinyurl-all",
+            "methods": [
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE"
+            ],
+            "pattern": "/*",
+            "resource_ids": [
+                "tinyurl-1",
+                "tinyurl-2"
+            ]
+        }
+    ],
+    "max_logs": 1000,
+    "log_flush_interval": 60
+}

@@ -1,0 +1,89 @@
+{
+    "nodes": [
+        {
+            "id": "lb-cache",
+            "address": "lb-cache:8081"
+        }
+    ],
+    "resources": [
+        {
+            "id": "cache-1",
+            "address": "http://cache-1:8080",
+            "healthy": true
+        },
+        {
+            "id": "cache-2",
+            "address": "http://cache-2:8080",
+            "healthy": true
+        },
+        {
+            "id": "cache-3",
+            "address": "http://cache-3:8080",
+            "healthy": true
+        }
+    ],
+    "redirect_rules": [
+        {
+            "id": "cache-writes",
+            "methods": [
+                "POST",
+                "PUT",
+                "DELETE"
+            ],
+            "pattern": "/cache*",
+            "resource_ids": [
+                "cache-1",
+                "cache-2",
+                "cache-3"
+            ]
+        },
+        {
+            "id": "cache-reads",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/cache*",
+            "resource_ids": [
+                "cache-1",
+                "cache-2",
+                "cache-3"
+            ]
+        },
+        {
+            "id": "cache-admin",
+            "methods": [],
+            "pattern": "/admin*",
+            "resource_ids": [
+                "cache-1",
+                "cache-2",
+                "cache-3"
+            ]
+        },
+        {
+            "id": "cache-status",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/status*",
+            "resource_ids": [
+                "cache-1",
+                "cache-2",
+                "cache-3"
+            ]
+        },
+        {
+            "id": "cache-health",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/health*",
+            "resource_ids": [
+                "cache-1",
+                "cache-2",
+                "cache-3"
+            ]
+        }
+    ],
+    "max_logs": 1000,
+    "log_flush_interval": 60
+}

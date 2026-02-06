@@ -1,0 +1,93 @@
+{
+    "nodes": [
+        {
+            "id": "lb1",
+            "address": "lb1:8081"
+        },
+        {
+            "id": "lb2",
+            "address": "lb2:8081"
+        }
+    ],
+    "resources": [
+        {
+            "id": "node1",
+            "address": "http://dkv-node1:8081",
+            "healthy": true
+        },
+        {
+            "id": "node2",
+            "address": "http://dkv-node2:8081",
+            "healthy": true
+        },
+        {
+            "id": "node3",
+            "address": "http://dkv-node3:8081",
+            "healthy": true
+        }
+    ],
+    "redirect_rules": [
+        {
+            "id": "dkv-writes",
+            "methods": [
+                "POST",
+                "PUT",
+                "DELETE"
+            ],
+            "pattern": "/records*",
+            "resource_ids": [
+                "node1",
+                "node2",
+                "node3"
+            ]
+        },
+        {
+            "id": "dkv-reads",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/records*",
+            "resource_ids": [
+                "node1",
+                "node2",
+                "node3"
+            ]
+        },
+        {
+            "id": "dkv-admin",
+            "methods": [],
+            "pattern": "/admin*",
+            "resource_ids": [
+                "node1",
+                "node2",
+                "node3"
+            ]
+        },
+        {
+            "id": "dkv-status",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/status*",
+            "resource_ids": [
+                "node1",
+                "node2",
+                "node3"
+            ]
+        },
+        {
+            "id": "dkv-health",
+            "methods": [
+                "GET"
+            ],
+            "pattern": "/health*",
+            "resource_ids": [
+                "node1",
+                "node2",
+                "node3"
+            ]
+        }
+    ],
+    "max_logs": 1000,
+    "log_flush_interval": 60
+}
